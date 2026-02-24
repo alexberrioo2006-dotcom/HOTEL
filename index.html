@@ -1,0 +1,81 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .aviso {
+            color: red;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Registrese</h1>
+    <form action="procesa.php" onsubmit="return validaFormulario()">
+    <p>
+        <label for="nombre-apellidos">Nombre y Apellidos</label>
+        <input type="text" id="nombre-apellidos" name="nombre-apellidos">
+        <p id="aviso-nombre-ape" class="aviso"></p>
+    </p>
+    <p>
+        <label for="dias">Dias de alojamiento</label>
+        <input type="number" id="dias" name="dias">
+        <p id="aviso-dias" class="aviso"></p>
+    </p>
+    <p>
+        <label for="fumar">Fumador</label>
+        <input type="checkbox" id="fumar" name="fumar">
+        <p id="aviso-fumador" class="aviso"></p>
+    </p>
+    <p>
+        <label for="fecha">Fecha Alojamiento</label>
+        <input type="date" id="fecha" name="fecha">
+        <p id="aviso-fecha" class="aviso"></p>
+    </p>
+    <input type="submit">
+    </form>
+    <script>
+        function validaFormulario(){
+            document.getElementById("aviso-nombre-ape").innerHTML = "";
+            document.getElementById("aviso-fumador").innerHTML = "";
+            document.getElementById("aviso-dias").innerHTML = "";
+            document.getElementById("aviso-fecha").innerHTML
+
+
+
+
+            let nombreAValidar = document.getElementById("nombre-apellidos").value;
+            let fumarAValidar = document.getElementById("fumar").checked;
+            let diasAValidar = document.getElementById("dias").value;
+            let fechaLlegada = document.getElementById("fecha").value
+            let hoy = new Date();
+            let fa = new Date(fechaLlegada);
+            if (nombreAValidar<10){
+                document.getElementById("aviso-nombre-ape").innerHTML = "No puede ser menor de 10 caracteres";
+                document.getElementById("aviso-nombre-ape").focus();
+                return false
+            }
+            if (fumarAValidar==true){
+                document.getElementById("aviso-fumador").innerHTML = "No puede ser fumador,lo sentimos";
+                document.getElementById("aviso-fumador").focus();
+                return false
+            }
+            if (diasAValidar<3){
+                document.getElementById("aviso-dias").innerHTML = "No puede estar menos de 3 dias"
+                 document.getElementById("aviso-dias").focus()
+                return false
+            }
+            if (fa<hoy){
+                document.getElementById("aviso-fecha").innerHTML = "Fecha erronea"
+                document.getElementById("aviso-feccha").focus()
+                return false
+            }
+        
+            alert("Perfecto!")
+            return true
+        }
+    </script>
+
+</body>
+</html>
